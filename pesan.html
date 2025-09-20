@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Tiket - AquaFun</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">AquaFun</div>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tiket.html">Daftar Tiket</a></li>
+                <li><a href="#">Promo</a></li>
+                <li><a href="#">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <h2>Form Pemesanan Tiket</h2>
+            <div id="info-tiket">
+                <h3 id="tipe-tiket">Loading...</h3>
+                <p>Harga: <span id="harga-tiket">Rp 0</span></p>
+            </div>
+
+            <form id="form-pesan" onsubmit="return handleSubmit(event)">
+                <input type="hidden" id="tipe" name="tipe">
+                <input type="hidden" id="harga" name="harga">
+
+                <label for="nama">Nama Lengkap:</label>
+                <input type="text" id="nama" name="nama" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="tanggal">Tanggal Kunjungan:</label>
+                <input type="date" id="tanggal" name="tanggal" required>
+
+                <label for="jumlah">Jumlah Tiket:</label>
+                <input type="number" id="jumlah" name="jumlah" min="1" value="1" required>
+
+                <label for="catatan">Catatan (opsional):</label>
+                <textarea id="catatan" name="catatan" rows="3"></textarea>
+
+                <p><strong>Total: Rp <span id="total-harga">0</span></strong></p>
+
+                <button type="submit" class="btn">Konfirmasi Pesanan</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AquaFun. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

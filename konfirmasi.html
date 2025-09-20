@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Pesanan - AquaFun</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">AquaFun</div>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="tiket.html">Daftar Tiket</a></li>
+                <li><a href="#">Promo</a></li>
+                <li><a href="#">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="konfirmasi-section">
+            <div class="konfirmasi-card">
+                <h2>✅ Pesanan Berhasil!</h2>
+                <p>Terima kasih telah memesan tiket di AquaFun.</p>
+                <div id="detail-pesanan">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+                <p class="note">Silakan tunjukkan bukti ini di loket saat tiba.</p>
+                <a href="index.html" class="btn">Kembali ke Beranda</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 AquaFun. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Ambil data dari localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const data = JSON.parse(localStorage.getItem('pesanan'));
+            if (!data) {
+                window.location.href = 'tiket.html';
+                return;
+            }
+
+            const detail = document.getElementById('detail-pesanan');
+            detail.innerHTML = `
+                <p><strong>Nama:</strong> ${data.nama}</p>
+                <p><strong>Email:</strong> ${data.email}</p>
+                <p><strong>Tanggal Kunjungan:</strong> ${data.tanggal}</p>
+                <p><strong>Tiket:</strong> ${data.tipe} x ${data.jumlah}</p>
+                <p><strong>Total Bayar:</strong> Rp ${data.total.toLocaleString()}</p>
+                <p><strong>Kode Booking:</strong> <span style="font-weight:bold; color: #007BFF;">${data.kode}</span></p>
+            `;
+        });
+    </script>
+</body>
+</html>
